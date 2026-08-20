@@ -1,0 +1,55 @@
+﻿skill,nameID,typeID,quality,weight,level,category,detail,buffs,upgrade_to,evidence
+100004,Skill_Name_100004,1,0,100,1,passive-attr,NormalCritRate%=15,,110004,RAW_CONFIG
+100005,Skill_Name_100005,1,0,100,1,passive-attr,Revenge%=15,,110005,RAW_CONFIG
+100006,Skill_Name_100006,1,0,100,1,passive-attr,Miss%=10,,,RAW_CONFIG
+100007,Skill_Name_100007,1,0,100,1,passive-attr,NormalCombo%=15,,110007,RAW_CONFIG
+100008,Skill_Name_100008,1,0,100,1,passive-attr,VampireRate%=25,,,RAW_CONFIG
+100009,Skill_Name_100009,1,0,100,1,buff,"{""start"": ""{\""probability\"":50,\""buffIDs\"":[10101]}"", ""hit"": {}, ""end"": {}}",,,RAW_CONFIG
+100010,Skill_Name_100010,1,0,100,1,buff,"{""start"": {}, ""hit"": ""{\""probability\"":100,\""buffIDs\"":[40101]}"", ""end"": {}}",,,RAW_CONFIG
+100011,Skill_Name_100011,1,0,100,1,buff,"{""start"": ""{\""probability\"":100,\""buffIDs\"":[10102]}"", ""hit"": {}, ""end"": {}}",,,RAW_CONFIG
+100013,Skill_Name_100013,1,0,0,1,buff,"{""start"": ""{\""probability\"":100,\""buffIDs\"":[30301]}"", ""hit"": {}, ""end"": {}}",,,RAW_CONFIG
+100017,Skill_Name_100017,1,0,100,1,passive-attr,NormalDamageAdd%=25,,,RAW_CONFIG
+100018,Skill_Name_100018,1,0,100,1,passive-attr,BigSkillDamageAdd%=30,,,RAW_CONFIG
+100022,Skill_Name_100022,1,0,100,1,buff,"{""start"": ""{\""probability\"":100,\""buffIDs\"":[10203]}"", ""hit"": {}, ""end"": {}}",,,RAW_CONFIG
+100023,Skill_Name_100023,1,0,100,1,buff,"{""start"": ""{\""probability\"":40,\""buffIDs\"":[30611]}"", ""hit"": {}, ""end"": {}}",,110023,RAW_CONFIG
+100024,Skill_Name_100024,1,0,100,1,buff,"{""start"": ""{\""probability\"":100,\""buffIDs\"":[30601]}"", ""hit"": {}, ""end"": {}}",,,RAW_CONFIG
+100025,Skill_Name_100025,21,0,100,1,conditional-attr,"{""signType"":0,""hpPercent"":50,""attributes"":""Attack%=25|Defence%=25""}",,,RAW_CONFIG
+100026,Skill_Name_100026,1,0,100,1,buff,"{""start"": ""{\""probability\"":100,\""buffIDs\"":[31501]}"", ""hit"": {}, ""end"": {}}",,,RAW_CONFIG
+100101,Skill_Name_100101,1,1,100,1,buff,"{""start"": ""{\""probability\"":100,\""buffIDs\"":[30101]}"", ""hit"": {}, ""end"": {}}",,,RAW_CONFIG
+100102,Skill_Name_100102,1,1,100,1,passive-attr,NormalDamageAdd%=-25,,,RAW_CONFIG
+100103,Skill_Name_100103,1,1,100,1,buff,"{""start"": ""{\""probability\"":100,\""buffIDs\"":[30605]}"", ""hit"": {}, ""end"": {}}",,,RAW_CONFIG
+100104,Skill_Name_100104,21,1,100,1,conditional-attr,"{""signType"":0,""hpPercent"":30,""attributes"":""Miss%=15""}",,,RAW_CONFIG
+100107,Skill_Name_100107,1,1,100,1,basic,no numeric effect fields (default attack/state),,,RAW_CONFIG
+100108,Skill_Name_100108,1,1,100,1,passive-attr,NormalDamageAdd%=65|SkillDamageAdd%=-50,,,RAW_CONFIG
+100109,Skill_Name_100109,1,1,100,1,passive-attr,NormalDamageAdd%=-50|SkillDamageAdd%=65,,,RAW_CONFIG
+100114,Skill_Name_100114,1,1,100,1,passive-attr,BigSkillDamageAdd%=100,,,RAW_CONFIG
+100201,Skill_Name_100201,1,2,70,1,buff,"{""start"": ""{\""probability\"":100,\""buffIDs\"":[30202]}"", ""hit"": {}, ""end"": {}}",,,RAW_CONFIG
+100202,Skill_Name_100202,1,2,70,1,passive-attr,ReviveCount=1,,,RAW_CONFIG
+100203,Skill_Name_100203,1,2,70,1,passive-attr,DamageAdd%=-10,,,RAW_CONFIG
+100204,Skill_Name_100204,1,2,70,1,passive-attr,NormalCombo%=20|NormalComboCount=1|DamageAdd%=-10,,,RAW_CONFIG
+100210,Skill_Name_100210,1,2,70,1,basic,no numeric effect fields (default attack/state),,,RAW_CONFIG
+100212,Skill_Name_100212,1,2,70,1,passive-attr,CritRate%=10|NormalCombo%=10|Revenge%=10,,,RAW_CONFIG
+100213,Skill_Name_100213,1,2,70,1,special-attack,Attack=(AttackerAttack-FinalDefense)*0.6,,,RAW_CONFIG
+100301,Skill_Name_100301,99,0,100,1,trigger,"{""triggerType"":100}",,110301,RAW_CONFIG
+100302,Skill_Name_100302,99,0,100,1,trigger,"{""triggerType"":100,""triggerCount"":2}",,,RAW_CONFIG
+100303,Skill_Name_100303,99,0,100,1,trigger,"{""triggerType"":100,""triggerCount"":3}",,,RAW_CONFIG
+100306,Skill_Name_100306,1,1,100,1,passive-attr,ThunderAdd%=60|DamageAdd%=-10,,,RAW_CONFIG
+100307,Skill_Name_100307,1,1,100,1,buff,"{""start"": {}, ""hit"": ""{\""probability\"":100,\""buffIDs\"":[10204]}"", ""end"": {}}",,,RAW_CONFIG
+100308,Skill_Name_100308,1,1,100,1,special-attack,ThunderAttack=(AttackerAttack-FinalDefense)*0.3,,,RAW_CONFIG
+100309,Skill_Name_100309,1,1,100,1,passive-attr,ThunderCount=1|DamageAdd%=-10,,,RAW_CONFIG
+100310,Skill_Name_100310,1,2,70,1,passive-attr,ThunderSuper%=60|ThunderSuperAttack%=100,,,RAW_CONFIG
+100311,Skill_Name_100311,99,0,100,1,trigger,"{""triggerType"":100,""triggerCount"":2}",,,RAW_CONFIG
+100501,Skill_Name_100501,99,0,100,1,trigger,"{""triggerType"":101}",,,RAW_CONFIG
+100502,Skill_Name_100502,99,0,100,1,trigger,"{""triggerType"":101}",,,RAW_CONFIG
+100505,Skill_Name_100505,99,1,100,1,trigger,"{""triggerType"":101}",,,RAW_CONFIG
+100507,Skill_Name_100507,1,2,70,1,passive-attr,Frozen%=15,,,RAW_CONFIG
+100601,Skill_Name_100601,1,0,100,1,passive-attr,IsRoundStartKnife=1|RoundStartKnifeCount=1,,,RAW_CONFIG
+100602,Skill_Name_100602,1,0,100,1,passive-attr,KnifePoison%=50|IsRoundStartKnife=1|RoundStartKnifeCount=1,,,RAW_CONFIG
+100603,Skill_Name_100603,1,0,100,1,passive-attr,KnifeRage%=35|IsRoundStartKnife=1|RoundStartKnifeCount=1,,,RAW_CONFIG
+100604,Skill_Name_100604,1,0,100,1,passive-attr,KnifeRevert%=40|IsRoundStartKnife=1|RoundStartKnifeCount=1,,,RAW_CONFIG
+100605,Skill_Name_100605,1,0,100,1,passive-attr,KnifeThunder%=55|IsRoundStartKnife=1|RoundStartKnifeCount=1,,,RAW_CONFIG
+100607,Skill_Name_100607,1,1,100,1,passive-attr,KnifeAdd%=60|DamageAdd%=-10,,,RAW_CONFIG
+100608,Skill_Name_100608,1,1,100,1,passive-attr,KnifeSuper%=100|KnifeSuperAttack%=150,,,RAW_CONFIG
+100609,Skill_Name_100609,1,1,100,1,buff,"{""start"": {}, ""hit"": {}, ""end"": ""{\""probability\"":100,\""buffIDs\"":[31801]}""}",,,RAW_CONFIG
+100610,Skill_Name_100610,22,1,100,1,cd-reduce,"{""Tag"":1,""ReduceInitCD"":0,""MinInitCD"":0,""ReduceCD"":1,""MinCD"":1}",,,RAW_CONFIG
+100611,Skill_Name_100611,1,2,70,1,passive-attr,KnifeComboCount=1|KnifeCombo%=100,,,RAW_CONFIG

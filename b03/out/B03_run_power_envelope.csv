@@ -1,0 +1,22 @@
+﻿scenario,desc,run_levels,damage_multiplier_vs_base90,survival_multiplier_vs_base,model,skill_evidence,assumptions
+conservative,low quality draws / bad luck; few minor passives,"[27, 35, 43]",1.56,1.0,SCENARIO(not quantiles),NormalCritRate%=15;Miss%=10;Revenge%=15;NormalCombo%=15,additive same-stat; crit mult 150%; +1 extra hit=1.0x
+conservative,stage 10 (normal),,,,player_eff_atk=140; monster_hp=246.6,hits_to_kill~=1.8; monster_atk=51.3,base 90 x mult; no server formula
+conservative,stage 20 (normal),,,,player_eff_atk=140; monster_hp=315.1,hits_to_kill~=2.2; monster_atk=59.4,base 90 x mult; no server formula
+conservative,stage 25 (elite),,,,player_eff_atk=140; monster_hp=907.2,hits_to_kill~=6.5; monster_atk=69.6,base 90 x mult; no server formula
+conservative,stage 40 (elite),,,,player_eff_atk=140; monster_hp=1360.8,hits_to_kill~=9.7; monster_atk=95.7,base 90 x mult; no server formula
+conservative,stage 50 (normal),,,,player_eff_atk=140; monster_hp=575.4,hits_to_kill~=4.1; monster_atk=108.0,base 90 x mult; no server formula
+conservative,stage 60 (boss),,,,player_eff_atk=140; monster_hp=435.5,hits_to_kill~=3.1; monster_atk=159.6,base 90 x mult; no server formula
+typical,median build: 1-2 damage passives + crit/combo + a buff,"[27, 35, 43]",2.46,1.1,SCENARIO(not quantiles),NormalDamageAdd%=25;BigSkillDamageAdd%=30;NormalCritRate%=15;NormalCombo%=15;Attack%=15(buff30202),additive same-stat; crit mult 150%; +1 extra hit=1.0x
+typical,stage 10 (normal),,,,player_eff_atk=221; monster_hp=246.6,hits_to_kill~=1.1; monster_atk=51.3,base 90 x mult; no server formula
+typical,stage 20 (normal),,,,player_eff_atk=221; monster_hp=315.1,hits_to_kill~=1.4; monster_atk=59.4,base 90 x mult; no server formula
+typical,stage 25 (elite),,,,player_eff_atk=221; monster_hp=907.2,hits_to_kill~=4.1; monster_atk=69.6,base 90 x mult; no server formula
+typical,stage 40 (elite),,,,player_eff_atk=221; monster_hp=1360.8,hits_to_kill~=6.2; monster_atk=95.7,base 90 x mult; no server formula
+typical,stage 50 (normal),,,,player_eff_atk=221; monster_hp=575.4,hits_to_kill~=2.6; monster_atk=108.0,base 90 x mult; no server formula
+typical,stage 60 (boss),,,,player_eff_atk=221; monster_hp=435.5,hits_to_kill~=2.0; monster_atk=159.6,base 90 x mult; no server formula
+strong,high synergy: burst + high damage + crit + combo + knife,"[27, 35, 43]",6.99,1.2,SCENARIO(not quantiles),Attack%=100 burst(30101);NormalDamageAdd%=65;NormalCritRate%=15;NormalCombo%=20+ComboCount;BigSkillDamageAdd%=100;ReviveCount=1;KnifeSuper%=100,additive same-stat; crit mult 150%; +1 extra hit=1.0x
+strong,stage 10 (normal),,,,player_eff_atk=629; monster_hp=246.6,hits_to_kill~=0.4; monster_atk=51.3,base 90 x mult; no server formula
+strong,stage 20 (normal),,,,player_eff_atk=629; monster_hp=315.1,hits_to_kill~=0.5; monster_atk=59.4,base 90 x mult; no server formula
+strong,stage 25 (elite),,,,player_eff_atk=629; monster_hp=907.2,hits_to_kill~=1.4; monster_atk=69.6,base 90 x mult; no server formula
+strong,stage 40 (elite),,,,player_eff_atk=629; monster_hp=1360.8,hits_to_kill~=2.2; monster_atk=95.7,base 90 x mult; no server formula
+strong,stage 50 (normal),,,,player_eff_atk=629; monster_hp=575.4,hits_to_kill~=0.9; monster_atk=108.0,base 90 x mult; no server formula
+strong,stage 60 (boss),,,,player_eff_atk=629; monster_hp=435.5,hits_to_kill~=0.7; monster_atk=159.6,base 90 x mult; no server formula
