@@ -123,18 +123,25 @@ def build():
     elite_attr = parse_attrs(ch.get("eliteBattleAttr", ""))
     boss_attr = parse_attrs(ch.get("bossBattleAttr", ""))
 
-    # normalize member stat pools
-    def pool_for(battle_kind: str) -> list[dict]:
+    # normalize member stat pools -> (units_per_battle_avg, avg_unit_stats)
+    def pool_for(battle_kind: str) -> tuple[float, list[dict]]:
         if battle_kind == "elite":
-            return formation_members(t, form_elite) if form_elite else []
+            fm = formation_members(t, form_elite) if form_elite else []
+            return (len(fm), fm)
         if battle_kind == "boss":
-            return formation_members(t, form_boss) if form_boss else []
-        # normal: all diff=1 formations in group 2001
-        units = []
+            fm = formation_members(t, form_boss) if form_boss else []
+            return (len(fm), fm)
+        # normal: per-formation averages over group 2001 difficult=1
+        per_form = []
+        all_units = []
         for f in group_normal:
             if f.get("difficult") == 1:
-                units.extend(formation_members(t, f))
-        return units
+                fm = formation_members(t, f)
+                if fm:
+                    per_form.append(fm)
+                    all_units.extend(fm)
+        avg_per_battle = sum(len(x) for x in per_form) / len(per_form) if per_form else 0.0
+        return (avg_per_battle, all_units)
 
     # row writer
     timeline_rows = []
@@ -169,12 +176,12 @@ def build():
         su_attrs = parse_attrs(su_row.get("attr", ""))
 
         # representative monster stats
-        units = pool_for(battle_kind) if battle_kind != "none" else []
+        n_units_avg, units = pool_for(battle_kind) if battle_kind != "none" else (0.0, [])
         if units:
             atk = sum(u["attack"] for u in units) / len(units)
             hp = sum(u["hp"] for u in units) / len(units)
             spd = sum(u.get("speed", 5) for u in units) / len(units)
-            n_units = len(units)
+            n_units = n_units_avg
             battle_attr = {"normal": normal_attr, "elite": elite_attr, "boss": boss_attr}.get(battle_kind, {})
 
             final_atk = atk * (1 + (ch_attrs.get("Attack%", 0) + battle_attr.get("Attack%", 0) + su_attrs.get("Attack%", 0)) / 100)
@@ -200,6 +207,10 @@ def build():
             "evidence": "RAW_CONFIG",
         })
 
+        # relative durability index = monster final HP / player reference attack 90
+        # NOTE: NOT a real TTK (player damage formula is server-side/UNKNOWN)
+        ref_atk = 90.0
+        dur_index = round(final_hp / ref_atk, 1) if final_hp else ""
         curve_rows.append({
             "day_stage": stage,
             "battle_kind": battle_kind,
@@ -212,7 +223,9 @@ def build():
             "battle_attr": json.dumps(battle_attr, ensure_ascii=False),
             "final_attack_avg": round(final_atk, 2),
             "final_hp_avg": round(final_hp, 2),
-            "evidence": "DERIVED(factor=base*(1+sum%)), members RAW_CONFIG",
+            "rel_durability_index_atk90": dur_index,
+            "evidence": "DERIVED(factor=base*(1+sum%)), members RAW_CONFIG; "
+                       "durability=HP/90 NOT real TTK",
         })
 
     # write CSVs
@@ -221,7 +234,8 @@ def build():
              "stage_upgrade_attack_pct", "stage_upgrade_hp_pct", "evidence"]
     ccols = ["day_stage", "battle_kind", "monster_units", "monster_base_attack_avg",
              "monster_base_hp_avg", "monster_base_speed_avg", "stage_atk_pct",
-             "stage_hp_pct", "battle_attr", "final_attack_avg", "final_hp_avg", "evidence"]
+             "stage_hp_pct", "battle_attr", "final_attack_avg", "final_hp_avg",
+             "rel_durability_index_atk90", "evidence"]
     with open(OUT / "B02_day_1_60_timeline.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=tcols)
         w.writeheader()
@@ -237,7 +251,8 @@ def build():
         r = next(x for x in curve_rows if x["day_stage"] == stage)
         print(f"  stage {stage:3d} {r['battle_kind']:7s} units={int(r['monster_units']):3d} "
               f"atk {r['monster_base_attack_avg']:>6} -> {r['final_attack_avg']:>8} | "
-              f"hp {r['monster_base_hp_avg']:>6} -> {r['final_hp_avg']:>8}")
+              f"hp {r['monster_base_hp_avg']:>6} -> {r['final_hp_avg']:>8} | "
+              f"dur_idx(atk90)={r['rel_durability_index_atk90']}")
 
 
 if __name__ == "__main__":
