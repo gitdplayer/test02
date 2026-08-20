@@ -1,0 +1,18 @@
+﻿domain,key,value,detail,evidence
+player_base,hero_member_301,"{""Attack"": ""90"", ""HPMax"": ""400"", ""Defence"": ""25"", ""ReviveHpRate%"": ""30"", ""SwordkeeSuperAttack%"": ""100"", ""Speed"": ""5""}",roleType=2 skillIDs=1|2|3|4|5|6|10|11|301|101|102|103|111|112|113,RAW_CONFIG
+hero_level,hero301_lv1,"[""HPMax=148"", ""Attack=37"", ""Defence=8""]","levelupCost=35,2",RAW_CONFIG
+hero_level,hero301_lv5,"[""HPMax=740"", ""Attack=185"", ""Defence=40""]","levelupCost=35,10",RAW_CONFIG
+hero_level,hero301_lv10,"[""HPMax=1702"", ""Attack=425"", ""Defence=92""]","levelupCost=35,20",RAW_CONFIG
+hero_level,hero301_lv20,"[""HPMax=6005"", ""Attack=1494"", ""Defence=329""]","levelupCost=35,60",RAW_CONFIG
+hero_level,hero301_lv40,"[""HPMax=34204"", ""Attack=8502"", ""Defence=2074""]","levelupCost=35,140",RAW_CONFIG
+hero_level,hero301_lv60,"[""HPMax=283019"", ""Attack=70604"", ""Defence=17467""]","levelupCost=35,260",RAW_CONFIG
+hero_level,hero301_lv1_to_60,"['HPMax=148', 'Attack=37', 'Defence=8'] -> ['HPMax=283019', 'Attack=70604', 'Defence=17467']",per-level delta HPMax=+148 Attack=+37 Defence=+8 (DERIVED),DERIVED
+exp_curve,skillexp_group101,"[[1, 75], [2, 110], [3, 120], [4, 130], [5, 140], [6, 150], [7, 160], [8, 170], [9, 180], [10, 190], [11, 200], [12, 210]]",lv1=75 lv60=400 total levels=60,RAW_CONFIG
+exp_income,monster_dropExp,"[[200401, [60, 80]], [210101, [40, 60]], [210103, [30, 40]]]",monster dropExp ranges (player gains exp on kill),RAW_CONFIG
+skill_pool,firstpool_1001,"{""size"": 54, ""with_params"": 10}","quality dist: 0=27, 1=17, 2=10",RAW_CONFIG
+skill_pool,skillrandom_quality_weights,"{""1"": [7500, 2500, 0], ""2"": [4000, 4000, 2000], ""3"": [1000, 6000, 3000], ""4"": [0, 5000, 5000], ""5"": [10000, 0, 0], ""6"": [6000, 4000, 0], ""7"": [0, 5000, 5000], ""8"": [10000, 0, 0]}","quality pool weights (raw weights, not %)",RAW_CONFIG
+skill_pool,selectskill_rules,"[{""ID"": 1, ""type"": 1, ""selectSkill"": [""3"", ""1"", ""1"", ""1""]}, {""ID"": 2, ""type"": 2, ""selectSkill"": [""3"", ""1"", ""2"", ""1""]}, {""ID"": 3, ""type"": 2, ""selectSkill"": [""3"", ""1"", ""3"", ""1""]}, {""ID"": 4, ""type"": 2, ""selectSkill"": [""4"", ""2"", ""2"", ""1""]}, {""ID"": 5, ""type"": 2, ""selectSkill"": [""4"", ""2"", ""3"", ""1""]}, {""ID",level->candidate rules,RAW_CONFIG
+reward_drop,chapter_dropID_probabilities,"[{""drop_id"": 10011, ""reward"": ""1,1000,100"", ""pool_total_weight"": 200, ""real_prob_pct"": 50.0, ""evidence"": ""DERIVED(pool weight)""}, {""drop_id"": 10011, ""reward"": ""9,10,100"", ""pool_total_weight"": 200, ""real_prob_pct"": 50.0, ""evidence"": ""DERIVED(pool weight)""}, {""drop_id"": 10012, ""reward"": ""60,1,100"", ""pool_total_weight"": 200, ""real_prob_pct"": 50.0, ""evidence"": ""DERIVED(pool weight)""}, {""drop_id"": 1001",chapter 1 dropID probabilities,DERIVED
+reward_milestone,boxbuild,"[""1,0,100"", ""2,50,100"", ""3,50,100""]","boxBuild entries; box table ids=[1, 2, 3]",RAW_CONFIG
+reward_milestone,reward_stages,"[25, 40, 60]","dropID=[10011, 10012, 10013] star=['1,0', '2,5', '3,60']",RAW_CONFIG
+reward_economy,gold_and_etc,"{""battleGoldDrop"": [""30,90"", ""200,350"", ""300,450""], ""goldDrop"": 3, ""gemDrop"": 1, ""packageDrop"": [""2001,30"", ""2201,45""], ""battleMaxDropGold"": 20000}",gold/gem/package drops per battle,RAW_CONFIG
