@@ -69,16 +69,32 @@ def main():
           and "触发型（type99） | 7" in md and "纯基础攻击 | 2" in md)
     check("report category counts match CSV", ok, f"(categories={dict(cats)})")
 
-    # 6. envelope labeled SCENARIO, 3 scenarios
+    # 6. envelope: level-sensitive, 3 scenarios, crit labeled
     env = list(csv.DictReader(open(OUT / "B03_run_power_envelope.csv", encoding="utf-8-sig")))
-    scens = {r["scenario"] for r in env if r["damage_multiplier_vs_base90"]}
+    summ = [r for r in env if r["damage_multiplier"]]
+    scens = {r["scenario"] for r in summ}
     check("envelope has 3 scenarios", scens == {"conservative", "typical", "strong"}, f"(got {scens})")
-    check("envelope labeled SCENARIO",
-          all("SCENARIO" in r["model"] for r in env if r["damage_multiplier_vs_base90"]),
-          "(3 scenario summary rows must be labeled SCENARIO)")
+    # level-sensitivity: for each tier, lv27 < lv35 < lv43 (monotonic or saturated)
+    levels_ok = True
+    for tier in ("conservative", "typical", "strong"):
+        vs = {int(r["run_level"]): float(r["damage_multiplier"]) for r in summ if r["scenario"] == tier}
+        levels_ok = levels_ok and vs[27] <= vs[35] <= vs[43]
+    check("envelope level-sensitive (27<=35<=43)", levels_ok, f"(by tier)")
+    check("envelope has picks column", all(r["picks"] for r in summ), "(picks=L-1)")
+    check("envelope crit labeled ASSUMPTION", all("ASSUMPTION" in (r["crit_note"] or "") for r in summ),
+          "(crit_note)")
 
     # 7. skills CSV references first pool exactly
     check("skills CSV unique ids", len(csv_ids) == len(rows), f"({len(csv_ids)} unique/{len(rows)} rows)")
+
+    # 8. report must NOT claim skills are the ONLY means (downgraded)
+    md2 = (Path(__file__).parent / "B03_首局技能数值设计分析.md").read_text(encoding="utf-8")
+    banned = ["唯一对抗", "唯一手段", "是唯一"]
+    bad = [b for b in banned if b in md2]
+    check("report no 'only means' claim", not bad, f"(banned hits: {bad})")
+    # level-sensitive envelope claims traceable
+    check("report says level-sensitive SCENARIO", "等级敏感" in md2 or "等级敏感" in open(OUT/"B03_run_power_envelope.csv",encoding="utf-8-sig").read(),
+          "(envelope model)")
 
     print()
     if FAILS:

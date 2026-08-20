@@ -1,22 +1,64 @@
-﻿scenario,desc,run_levels,damage_multiplier_vs_base90,survival_multiplier_vs_base,model,skill_evidence,assumptions
-conservative,low quality draws / bad luck; few minor passives,"[27, 35, 43]",1.56,1.0,SCENARIO(not quantiles),NormalCritRate%=15;Miss%=10;Revenge%=15;NormalCombo%=15,additive same-stat; crit mult 150%; +1 extra hit=1.0x
-conservative,stage 10 (normal),,,,player_eff_atk=140; monster_hp=246.6,hits_to_kill~=1.8; monster_atk=51.3,base 90 x mult; no server formula
-conservative,stage 20 (normal),,,,player_eff_atk=140; monster_hp=315.1,hits_to_kill~=2.2; monster_atk=59.4,base 90 x mult; no server formula
-conservative,stage 25 (elite),,,,player_eff_atk=140; monster_hp=907.2,hits_to_kill~=6.5; monster_atk=69.6,base 90 x mult; no server formula
-conservative,stage 40 (elite),,,,player_eff_atk=140; monster_hp=1360.8,hits_to_kill~=9.7; monster_atk=95.7,base 90 x mult; no server formula
-conservative,stage 50 (normal),,,,player_eff_atk=140; monster_hp=575.4,hits_to_kill~=4.1; monster_atk=108.0,base 90 x mult; no server formula
-conservative,stage 60 (boss),,,,player_eff_atk=140; monster_hp=435.5,hits_to_kill~=3.1; monster_atk=159.6,base 90 x mult; no server formula
-typical,median build: 1-2 damage passives + crit/combo + a buff,"[27, 35, 43]",2.46,1.1,SCENARIO(not quantiles),NormalDamageAdd%=25;BigSkillDamageAdd%=30;NormalCritRate%=15;NormalCombo%=15;Attack%=15(buff30202),additive same-stat; crit mult 150%; +1 extra hit=1.0x
-typical,stage 10 (normal),,,,player_eff_atk=221; monster_hp=246.6,hits_to_kill~=1.1; monster_atk=51.3,base 90 x mult; no server formula
-typical,stage 20 (normal),,,,player_eff_atk=221; monster_hp=315.1,hits_to_kill~=1.4; monster_atk=59.4,base 90 x mult; no server formula
-typical,stage 25 (elite),,,,player_eff_atk=221; monster_hp=907.2,hits_to_kill~=4.1; monster_atk=69.6,base 90 x mult; no server formula
-typical,stage 40 (elite),,,,player_eff_atk=221; monster_hp=1360.8,hits_to_kill~=6.2; monster_atk=95.7,base 90 x mult; no server formula
-typical,stage 50 (normal),,,,player_eff_atk=221; monster_hp=575.4,hits_to_kill~=2.6; monster_atk=108.0,base 90 x mult; no server formula
-typical,stage 60 (boss),,,,player_eff_atk=221; monster_hp=435.5,hits_to_kill~=2.0; monster_atk=159.6,base 90 x mult; no server formula
-strong,high synergy: burst + high damage + crit + combo + knife,"[27, 35, 43]",6.99,1.2,SCENARIO(not quantiles),Attack%=100 burst(30101);NormalDamageAdd%=65;NormalCritRate%=15;NormalCombo%=20+ComboCount;BigSkillDamageAdd%=100;ReviveCount=1;KnifeSuper%=100,additive same-stat; crit mult 150%; +1 extra hit=1.0x
-strong,stage 10 (normal),,,,player_eff_atk=629; monster_hp=246.6,hits_to_kill~=0.4; monster_atk=51.3,base 90 x mult; no server formula
-strong,stage 20 (normal),,,,player_eff_atk=629; monster_hp=315.1,hits_to_kill~=0.5; monster_atk=59.4,base 90 x mult; no server formula
-strong,stage 25 (elite),,,,player_eff_atk=629; monster_hp=907.2,hits_to_kill~=1.4; monster_atk=69.6,base 90 x mult; no server formula
-strong,stage 40 (elite),,,,player_eff_atk=629; monster_hp=1360.8,hits_to_kill~=2.2; monster_atk=95.7,base 90 x mult; no server formula
-strong,stage 50 (normal),,,,player_eff_atk=629; monster_hp=575.4,hits_to_kill~=0.9; monster_atk=108.0,base 90 x mult; no server formula
-strong,stage 60 (boss),,,,player_eff_atk=629; monster_hp=435.5,hits_to_kill~=0.7; monster_atk=159.6,base 90 x mult; no server formula
+﻿run_level,scenario,picks,effective_damage_picks,skill_ids,damage_multiplier,agg,crit_note,evidence
+27,conservative,26,4,100017;100018;100602,3.1,"{""damage"": 0.55, ""crit"": 0.0, ""combo"": 0.0, ""attack"": 0.0, ""extra_hits"": 1.0}",ASSUMPTION: crit multiplier 150% (not confirmed from config/code),picks=L-1(DERIVED); skill values RAW_CONFIG; caps+crit=ASSUMPTION
+27,conservative@st10(normal),,,,,player_eff_atk=279; monster_hp=246.6; monster_atk=51.3; hits_to_kill=0.9,,DERIVED from envelope x monster curve
+27,conservative@st20(normal),,,,,player_eff_atk=279; monster_hp=315.1; monster_atk=59.4; hits_to_kill=1.1,,DERIVED from envelope x monster curve
+27,conservative@st25(elite),,,,,player_eff_atk=279; monster_hp=907.2; monster_atk=69.6; hits_to_kill=3.3,,DERIVED from envelope x monster curve
+27,conservative@st40(elite),,,,,player_eff_atk=279; monster_hp=1360.8; monster_atk=95.7; hits_to_kill=4.9,,DERIVED from envelope x monster curve
+27,conservative@st50(normal),,,,,player_eff_atk=279; monster_hp=575.4; monster_atk=108.0; hits_to_kill=2.1,,DERIVED from envelope x monster curve
+27,conservative@st60(boss),,,,,player_eff_atk=279; monster_hp=435.5; monster_atk=159.6; hits_to_kill=1.6,,DERIVED from envelope x monster curve
+27,typical,26,6,100017;100018;100114;100601,4.5,"{""damage"": 2.0, ""crit"": 0.0, ""combo"": 0.0, ""attack"": 0.0, ""extra_hits"": 0.5}",ASSUMPTION: crit multiplier 150% (not confirmed from config/code),picks=L-1(DERIVED); skill values RAW_CONFIG; caps+crit=ASSUMPTION
+27,typical@st10(normal),,,,,player_eff_atk=405; monster_hp=246.6; monster_atk=51.3; hits_to_kill=0.6,,DERIVED from envelope x monster curve
+27,typical@st20(normal),,,,,player_eff_atk=405; monster_hp=315.1; monster_atk=59.4; hits_to_kill=0.8,,DERIVED from envelope x monster curve
+27,typical@st25(elite),,,,,player_eff_atk=405; monster_hp=907.2; monster_atk=69.6; hits_to_kill=2.2,,DERIVED from envelope x monster curve
+27,typical@st40(elite),,,,,player_eff_atk=405; monster_hp=1360.8; monster_atk=95.7; hits_to_kill=3.4,,DERIVED from envelope x monster curve
+27,typical@st50(normal),,,,,player_eff_atk=405; monster_hp=575.4; monster_atk=108.0; hits_to_kill=1.4,,DERIVED from envelope x monster curve
+27,typical@st60(boss),,,,,player_eff_atk=405; monster_hp=435.5; monster_atk=159.6; hits_to_kill=1.1,,DERIVED from envelope x monster curve
+27,strong,26,9,100108;100109;100114;100605,6.0,"{""damage"": 2.0, ""crit"": 0.0, ""combo"": 0.0, ""attack"": 0.0, ""extra_hits"": 1.0}",ASSUMPTION: crit multiplier 150% (not confirmed from config/code),picks=L-1(DERIVED); skill values RAW_CONFIG; caps+crit=ASSUMPTION
+27,strong@st10(normal),,,,,player_eff_atk=540; monster_hp=246.6; monster_atk=51.3; hits_to_kill=0.5,,DERIVED from envelope x monster curve
+27,strong@st20(normal),,,,,player_eff_atk=540; monster_hp=315.1; monster_atk=59.4; hits_to_kill=0.6,,DERIVED from envelope x monster curve
+27,strong@st25(elite),,,,,player_eff_atk=540; monster_hp=907.2; monster_atk=69.6; hits_to_kill=1.7,,DERIVED from envelope x monster curve
+27,strong@st40(elite),,,,,player_eff_atk=540; monster_hp=1360.8; monster_atk=95.7; hits_to_kill=2.5,,DERIVED from envelope x monster curve
+27,strong@st50(normal),,,,,player_eff_atk=540; monster_hp=575.4; monster_atk=108.0; hits_to_kill=1.1,,DERIVED from envelope x monster curve
+27,strong@st60(boss),,,,,player_eff_atk=540; monster_hp=435.5; monster_atk=159.6; hits_to_kill=0.8,,DERIVED from envelope x monster curve
+35,conservative,34,6,100007;100017;100018;100602,4.14,"{""damage"": 0.8, ""crit"": 0.0, ""combo"": 0.15, ""attack"": 0.0, ""extra_hits"": 1.0}",ASSUMPTION: crit multiplier 150% (not confirmed from config/code),picks=L-1(DERIVED); skill values RAW_CONFIG; caps+crit=ASSUMPTION
+35,conservative@st10(normal),,,,,player_eff_atk=373; monster_hp=246.6; monster_atk=51.3; hits_to_kill=0.7,,DERIVED from envelope x monster curve
+35,conservative@st20(normal),,,,,player_eff_atk=373; monster_hp=315.1; monster_atk=59.4; hits_to_kill=0.8,,DERIVED from envelope x monster curve
+35,conservative@st25(elite),,,,,player_eff_atk=373; monster_hp=907.2; monster_atk=69.6; hits_to_kill=2.4,,DERIVED from envelope x monster curve
+35,conservative@st40(elite),,,,,player_eff_atk=373; monster_hp=1360.8; monster_atk=95.7; hits_to_kill=3.7,,DERIVED from envelope x monster curve
+35,conservative@st50(normal),,,,,player_eff_atk=373; monster_hp=575.4; monster_atk=108.0; hits_to_kill=1.5,,DERIVED from envelope x monster curve
+35,conservative@st60(boss),,,,,player_eff_atk=373; monster_hp=435.5; monster_atk=159.6; hits_to_kill=1.2,,DERIVED from envelope x monster curve
+35,typical,34,8,100004;100007;100017;100114;100204;100603,7.76,"{""damage"": 1.5, ""crit"": 0.3, ""combo"": 0.35, ""attack"": 0.0, ""extra_hits"": 1.0}",ASSUMPTION: crit multiplier 150% (not confirmed from config/code),picks=L-1(DERIVED); skill values RAW_CONFIG; caps+crit=ASSUMPTION
+35,typical@st10(normal),,,,,player_eff_atk=699; monster_hp=246.6; monster_atk=51.3; hits_to_kill=0.4,,DERIVED from envelope x monster curve
+35,typical@st20(normal),,,,,player_eff_atk=699; monster_hp=315.1; monster_atk=59.4; hits_to_kill=0.5,,DERIVED from envelope x monster curve
+35,typical@st25(elite),,,,,player_eff_atk=699; monster_hp=907.2; monster_atk=69.6; hits_to_kill=1.3,,DERIVED from envelope x monster curve
+35,typical@st40(elite),,,,,player_eff_atk=699; monster_hp=1360.8; monster_atk=95.7; hits_to_kill=1.9,,DERIVED from envelope x monster curve
+35,typical@st50(normal),,,,,player_eff_atk=699; monster_hp=575.4; monster_atk=108.0; hits_to_kill=0.8,,DERIVED from envelope x monster curve
+35,typical@st60(boss),,,,,player_eff_atk=699; monster_hp=435.5; monster_atk=159.6; hits_to_kill=0.6,,DERIVED from envelope x monster curve
+35,strong,34,12,100109;100204;100603;100604,12.39,"{""damage"": 1.95, ""crit"": 0.0, ""combo"": 0.4, ""attack"": 0.0, ""extra_hits"": 2.0}",ASSUMPTION: crit multiplier 150% (not confirmed from config/code),picks=L-1(DERIVED); skill values RAW_CONFIG; caps+crit=ASSUMPTION
+35,strong@st10(normal),,,,,player_eff_atk=1115; monster_hp=246.6; monster_atk=51.3; hits_to_kill=0.2,,DERIVED from envelope x monster curve
+35,strong@st20(normal),,,,,player_eff_atk=1115; monster_hp=315.1; monster_atk=59.4; hits_to_kill=0.3,,DERIVED from envelope x monster curve
+35,strong@st25(elite),,,,,player_eff_atk=1115; monster_hp=907.2; monster_atk=69.6; hits_to_kill=0.8,,DERIVED from envelope x monster curve
+35,strong@st40(elite),,,,,player_eff_atk=1115; monster_hp=1360.8; monster_atk=95.7; hits_to_kill=1.2,,DERIVED from envelope x monster curve
+35,strong@st50(normal),,,,,player_eff_atk=1115; monster_hp=575.4; monster_atk=108.0; hits_to_kill=0.5,,DERIVED from envelope x monster curve
+35,strong@st60(boss),,,,,player_eff_atk=1115; monster_hp=435.5; monster_atk=159.6; hits_to_kill=0.4,,DERIVED from envelope x monster curve
+43,conservative,42,7,100004;100018;100212;100601;100602,4.29,"{""damage"": 0.3, ""crit"": 0.4, ""combo"": 0.1, ""attack"": 0.0, ""extra_hits"": 1.5}",ASSUMPTION: crit multiplier 150% (not confirmed from config/code),picks=L-1(DERIVED); skill values RAW_CONFIG; caps+crit=ASSUMPTION
+43,conservative@st10(normal),,,,,player_eff_atk=386; monster_hp=246.6; monster_atk=51.3; hits_to_kill=0.6,,DERIVED from envelope x monster curve
+43,conservative@st20(normal),,,,,player_eff_atk=386; monster_hp=315.1; monster_atk=59.4; hits_to_kill=0.8,,DERIVED from envelope x monster curve
+43,conservative@st25(elite),,,,,player_eff_atk=386; monster_hp=907.2; monster_atk=69.6; hits_to_kill=2.3,,DERIVED from envelope x monster curve
+43,conservative@st40(elite),,,,,player_eff_atk=386; monster_hp=1360.8; monster_atk=95.7; hits_to_kill=3.5,,DERIVED from envelope x monster curve
+43,conservative@st50(normal),,,,,player_eff_atk=386; monster_hp=575.4; monster_atk=108.0; hits_to_kill=1.5,,DERIVED from envelope x monster curve
+43,conservative@st60(boss),,,,,player_eff_atk=386; monster_hp=435.5; monster_atk=159.6; hits_to_kill=1.1,,DERIVED from envelope x monster curve
+43,typical,42,10,100004;100108;100109;100114;100602;100603,9.0,"{""damage"": 2.0, ""crit"": 0.4, ""combo"": 0.0, ""attack"": 0.0, ""extra_hits"": 1.5}",ASSUMPTION: crit multiplier 150% (not confirmed from config/code),picks=L-1(DERIVED); skill values RAW_CONFIG; caps+crit=ASSUMPTION
+43,typical@st10(normal),,,,,player_eff_atk=810; monster_hp=246.6; monster_atk=51.3; hits_to_kill=0.3,,DERIVED from envelope x monster curve
+43,typical@st20(normal),,,,,player_eff_atk=810; monster_hp=315.1; monster_atk=59.4; hits_to_kill=0.4,,DERIVED from envelope x monster curve
+43,typical@st25(elite),,,,,player_eff_atk=810; monster_hp=907.2; monster_atk=69.6; hits_to_kill=1.1,,DERIVED from envelope x monster curve
+43,typical@st40(elite),,,,,player_eff_atk=810; monster_hp=1360.8; monster_atk=95.7; hits_to_kill=1.7,,DERIVED from envelope x monster curve
+43,typical@st50(normal),,,,,player_eff_atk=810; monster_hp=575.4; monster_atk=108.0; hits_to_kill=0.7,,DERIVED from envelope x monster curve
+43,typical@st60(boss),,,,,player_eff_atk=810; monster_hp=435.5; monster_atk=159.6; hits_to_kill=0.5,,DERIVED from envelope x monster curve
+43,strong,42,14,100108;100114;100204;100603;100604,12.6,"{""damage"": 2.0, ""crit"": 0.0, ""combo"": 0.4, ""attack"": 0.0, ""extra_hits"": 2.0}",ASSUMPTION: crit multiplier 150% (not confirmed from config/code),picks=L-1(DERIVED); skill values RAW_CONFIG; caps+crit=ASSUMPTION
+43,strong@st10(normal),,,,,player_eff_atk=1134; monster_hp=246.6; monster_atk=51.3; hits_to_kill=0.2,,DERIVED from envelope x monster curve
+43,strong@st20(normal),,,,,player_eff_atk=1134; monster_hp=315.1; monster_atk=59.4; hits_to_kill=0.3,,DERIVED from envelope x monster curve
+43,strong@st25(elite),,,,,player_eff_atk=1134; monster_hp=907.2; monster_atk=69.6; hits_to_kill=0.8,,DERIVED from envelope x monster curve
+43,strong@st40(elite),,,,,player_eff_atk=1134; monster_hp=1360.8; monster_atk=95.7; hits_to_kill=1.2,,DERIVED from envelope x monster curve
+43,strong@st50(normal),,,,,player_eff_atk=1134; monster_hp=575.4; monster_atk=108.0; hits_to_kill=0.5,,DERIVED from envelope x monster curve
+43,strong@st60(boss),,,,,player_eff_atk=1134; monster_hp=435.5; monster_atk=159.6; hits_to_kill=0.4,,DERIVED from envelope x monster curve
