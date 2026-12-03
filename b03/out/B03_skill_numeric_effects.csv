@@ -1,0 +1,55 @@
+﻿skill,category,baseAttributes,hurtAttributes,parameters,CD,maxCount,selectIDs,fireBullets,buffs_resolved,code_path,evidence
+100004,passive-attr,NormalCritRate%=15,,,0,1,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100005,passive-attr,Revenge%=15,,,0,1,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100006,passive-attr,Miss%=10,,,0,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100007,passive-attr,NormalCombo%=15,,,0,1,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100008,passive-attr,VampireRate%=25,,,999,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100009,buff,,,,1,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100010,buff,,,,0,0,13,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100011,buff,,,,0,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100013,buff,,,,999,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100017,passive-attr,NormalDamageAdd%=25,,,999,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100018,passive-attr,BigSkillDamageAdd%=30,,,999,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100022,buff,,,,999,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100023,buff,,,,0,1,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100024,buff,,,,0,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100025,conditional-attr,,,"{""signType"":0,""hpPercent"":50,""attributes"":""Attack%=25|Defence%=25""}",999,0,{},999,,via parameters,RAW_CONFIG
+100026,buff,,,,999,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100101,buff,,,,999,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100102,passive-attr,NormalDamageAdd%=-25,,,1,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100103,buff,,,,999,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100104,conditional-attr,,,"{""signType"":0,""hpPercent"":30,""attributes"":""Miss%=15""}",999,0,{},999,,via parameters,RAW_CONFIG
+100107,basic,,,,999,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100108,passive-attr,NormalDamageAdd%=65|SkillDamageAdd%=-50,,,999,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100109,passive-attr,NormalDamageAdd%=-50|SkillDamageAdd%=65,,,999,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100114,passive-attr,BigSkillDamageAdd%=100,,,0,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100201,buff,,,,1,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100202,passive-attr,ReviveCount=1,,,999,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100203,passive-attr,DamageAdd%=-10,,,1,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100204,passive-attr,NormalCombo%=20|NormalComboCount=1|DamageAdd%=-10,,,0,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100210,basic,,,,999,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100212,passive-attr,CritRate%=10|NormalCombo%=10|Revenge%=10,,,0,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100213,special-attack,,Attack=(AttackerAttack-FinalDefense)*0.6,,999,0,"[2, 4]",100213,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100301,trigger,,,"{""triggerType"":100}",1,1,"[2, 4]",{},,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100302,trigger,,,"{""triggerType"":100,""triggerCount"":2}",0,0,13,{},,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100303,trigger,,,"{""triggerType"":100,""triggerCount"":3}",999,0,"[2, 4]",{},,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100306,passive-attr,ThunderAdd%=60|DamageAdd%=-10,,,0,0,{},999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100307,buff,,,,0,0,13,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100308,special-attack,,ThunderAttack=(AttackerAttack-FinalDefense)*0.3,,0,0,"[2, 4]",100307,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100309,passive-attr,ThunderCount=1|DamageAdd%=-10,,,0,0,{},999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100310,passive-attr,ThunderSuper%=60|ThunderSuperAttack%=100,,,999,0,{},999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100311,trigger,,,"{""triggerType"":100,""triggerCount"":2}",0,0,13,{},,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100501,trigger,,,"{""triggerType"":101}",0,0,13,{},,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100502,trigger,,,"{""triggerType"":101}",0,0,13,{},,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100505,trigger,IcicleSeckill%=10,,"{""triggerType"":101}",2,0,"[2, 4]",{},,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100507,passive-attr,Frozen%=15,,,0,0,{},999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100601,passive-attr,IsRoundStartKnife=1|RoundStartKnifeCount=1,,,999,0,{},{},,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100602,passive-attr,KnifePoison%=50|IsRoundStartKnife=1|RoundStartKnifeCount=1,,,999,0,{},{},,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100603,passive-attr,KnifeRage%=35|IsRoundStartKnife=1|RoundStartKnifeCount=1,,,999,0,{},{},,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100604,passive-attr,KnifeRevert%=40|IsRoundStartKnife=1|RoundStartKnifeCount=1,,,999,0,{},{},,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100605,passive-attr,KnifeThunder%=55|IsRoundStartKnife=1|RoundStartKnifeCount=1,,,999,0,{},{},,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100607,passive-attr,KnifeAdd%=60|DamageAdd%=-10,,,1,0,{},999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100608,passive-attr,KnifeSuper%=100|KnifeSuperAttack%=150,,,0,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100609,buff,,,,0,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG
+100610,cd-reduce,,,"{""Tag"":1,""ReduceInitCD"":0,""MinInitCD"":0,""ReduceCD"":1,""MinCD"":1}",999,0,3,999,,via parameters,RAW_CONFIG
+100611,passive-attr,KnifeComboCount=1|KnifeCombo%=100,,,0,0,3,999,,SSkill_Default/SSkill_Trigger/SSkill_Condition per typeID (tbgameskill_skilltype),RAW_CONFIG

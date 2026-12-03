@@ -1,0 +1,6 @@
+﻿from,to,difference,evidence
+100004,110004,baseAttributes:NormalCritRate%=15->NormalCritRate%=25;,RAW_CONFIG
+100005,110005,baseAttributes:Revenge%=15->Revenge%=25;,RAW_CONFIG
+100007,110007,baseAttributes:NormalCombo%=15->NormalCombo%=25;,RAW_CONFIG
+100023,110023,,RAW_CONFIG
+100301,110301,"parameters:{""triggerType"":100}->{""triggerType"":100,""triggerCount"":2};",RAW_CONFIG
